@@ -144,6 +144,35 @@ for e in entries:
     e["ports"]=field(e["tags"],"port"); e["protocols"]=field(e["tags"],"protocol")
     e["platforms"]=field(e["tags"],"plateform")+field(e["tags"],"platform")
 
+# Upstream tags only ~45% of commands with a #cat/ phase; the other half fall to
+# MISC, which leaves the phase colours meaningless for most of the arsenal. Fill
+# the gap where the phase is unambiguous from the tool or the section -- but ONLY
+# for entries upstream left untagged: a real #cat/ tag always wins. Anything that
+# is genuinely miscellaneous (tool and language references, archive/crypto
+# one-liners, reverse-shell snippets) is left in MISC rather than forced into a
+# phase it does not belong to. The maps below are deliberately conservative; a
+# tool named here does that one activity wherever it appears, and a section named
+# here is a phase by definition (Scan is recon; cracking and injection are
+# attacks). Keep new entries to that same "obvious or leave it" bar.
+INFER_RECON_TOOLS={"nmap","masscan","rustscan","naabu","enum4linux","enum4linux-ng",
+ "nikto","whatweb","wpscan","joomscan","droopescan","drupwn","cmsmap","gobuster",
+ "feroxbuster","ffuf","dirb","dirbuster","dirsearch","wfuzz","dnsrecon","dnsenum",
+ "fierce","dnscan","sublist3r","amass","assetfinder","subfinder","theharvester",
+ "snmpwalk","snmp-check","onesixtyone","smbmap","showmount","rpcclient","ldapsearch",
+ "windapsearch","gowitness","eyewitness","aquatone","arp-scan","netdiscover","fping",
+ "nbtscan","cve-bin-tool","sslscan","testssl"}
+INFER_ATTACK_TOOLS={"sqlmap","hydra","medusa","patator","ncrack","crowbar","brutespray",
+ "hashcat","john","crackfiles","kerbrute","cewl"}
+# section display names, as mapped above (SECTION_NAMES), not the raw directories
+INFER_SECTION={"Scan":"RECON","BruteForce":"ATTACK","Password Cracking":"ATTACK",
+ "SQL Injection":"ATTACK"}
+for e in entries:
+    if e["cat"]!="MISC": continue
+    t=e["tool"].lower()
+    if t in INFER_RECON_TOOLS: e["cat"]="RECON"
+    elif t in INFER_ATTACK_TOOLS: e["cat"]="ATTACK"
+    elif e["section"] in INFER_SECTION: e["cat"]=INFER_SECTION[e["section"]]
+
 # Upstream still carries a few invocations that no longer run on a current Kali.
 # Rewrite those at build time rather than editing arsenal.html, which is generated.
 # Keep this list SHORT and only for commands that are genuinely dead -- not for
@@ -260,6 +289,8 @@ a{color:var(--accent)}
 /* ---- target variables, shared with the playbook ---- */
 .vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
 .vars .vlabel{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.4px;flex:none}
+.role{margin:10px 20px 0;font-family:var(--mono);font-size:12px;color:var(--faint);line-height:1.5}
+.role b{color:var(--muted);font-weight:600}
 .vfield{display:flex;align-items:center;gap:5px;background:var(--surface);
   border:1px solid var(--line);border-radius:6px;padding:3px 7px;flex:1 1 120px;min-width:0}
 .vfield label{font-family:var(--mono);font-size:10.5px;color:var(--faint);flex:none}
@@ -404,6 +435,8 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 120px}
     </div>
   </div>
 </div>
+
+<p class="role">The full command index &mdash; <b>search</b> it when the playbook and cheat sheet don&rsquo;t have what you need. Work a box end to end in the <b>playbook</b>; print a one-page glance from the <b>cheat sheet</b>.</p>
 
 <details class="legend">
   <summary>what the phase colours mean</summary>
