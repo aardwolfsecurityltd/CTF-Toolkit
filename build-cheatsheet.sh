@@ -278,7 +278,7 @@ code{font-family:var(--mono);font-size:12.5px;color:#d7e3f4;background:var(--ele
 <div class="focus" aria-label="Focus on your open ports">
   <span class="vlabel">focus</span>
   <div class="vfield" style="flex:1 1 220px"><label for="ports">open ports</label><input id="ports" placeholder="22,80,445 — collapse to just these services" autocomplete="off"></div>
-  <button type="button" class="fbtn" id="useScan">use my scan</button>
+  <button type="button" class="fbtn" id="useScan">from my scan</button>
   <button type="button" class="fbtn" id="clearFocus">show all</button>
   <span class="hint" id="focusHint"></span>
 </div>
