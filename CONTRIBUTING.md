@@ -13,6 +13,27 @@ Thanks for helping improve the toolkit.
   though every reader is sitting the OSCP.
 - **Enumeration, not autopwn.** `enum.sh` deliberately runs no exploits.
 
+## One tool, one job
+
+Four tools, four verbs. A feature lands in the one whose job it is, so the tools
+stay distinct instead of slowly re-growing each other:
+
+| tool | verb | its job |
+|---|---|---|
+| `enum.sh` | **run** | fire the first-pass scans and per-service tools, logging every command |
+| `playbook.html` | **track** | work one box end to end — tracks, box state, tools, the write-up |
+| `cheatsheet.html` | **glance** | the essential syntax on one screen, or one printed page |
+| `arsenal.html` | **search** | look up any one of a thousand-plus commands |
+
+The dividing line is **state, not content**. Anything that reasons about *this
+box* — the scan, the creds, the tick state — belongs in the playbook. The cheat
+sheet and the arsenal are stateless references and stay that way: they may read
+the playbook's saved scan to filter what they show, but they never grow their own
+planner. The same command appearing in more than one page is fine and expected
+(a guide, a glance and an index will overlap); a second tool growing a *feature*
+another already owns is the thing to avoid. If a change seems to fit two tools,
+put it in the one that owns the verb.
+
 ## Running the checks
 
 ```

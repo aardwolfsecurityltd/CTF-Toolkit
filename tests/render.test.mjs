@@ -768,10 +768,10 @@ if (JSDOM) {
       assert.equal(h.d.getElementById("v_BOX").value, "vbox", "the last box was not reopened");
       assert.equal(h.d.getElementById("v_IP").value, "10.10.10.9", "IP was lost across a reload");
       assert.equal(h.d.getElementById("v_LHOST").value, "10.8.0.5", "LHOST was lost across a reload");
-      // the page still opens on recon, and the restored scan drives the board
-      // once you go to it
-      assert.equal(h.d.getElementById("thName").textContent, "Recon", "a reload did not open on recon");
-      harness(h).go("__overview");
+      // the box has a scan, so the reload opens straight on the routed board,
+      // rendered from the restored scan rather than the intake prompt
+      assert.equal(h.d.getElementById("thName").textContent, "Overview",
+        "a reload of a scanned box did not open on the board");
       assert.ok(h.d.querySelector(".boxtype"), "the board did not render from the restored scan");
       assert.ok(!h.d.querySelector(".intake"), "the intake rendered despite a saved scan");
     } finally { h.window.close(); }
@@ -795,25 +795,24 @@ if (JSDOM) {
     } finally { h.window.close(); }
   });
 
-  test("the page opens on recon whatever is already in storage", () => {
-    // The landing rule used to defer to the remembered view and to fall back to
-    // the board whenever a scan existed. Between them the page opened on recon
-    // exactly once -- on a first-ever visit -- and never again, which is not
-    // what "open on recon" means to anyone who has used the tool before.
+  test("a fresh box opens on recon; a box with a scan opens on the board", () => {
+    // The landing rule keys off scan presence ALONE, never the remembered view.
+    //
+    // No scan -> recon, where you start. This holds even when view2 remembers
+    // somewhere else: an earlier version deferred to view2 and so opened on
+    // recon exactly once -- on a first-ever visit -- and never again, which is
+    // not what "open on recon" means to anyone who has used the tool before.
+    //
+    // A scan already parsed -> the routed Overview board, because once the box
+    // is known that is where the work is.
     const SCAN = JSON.stringify([{port: "88", proto: "tcp", service: "kerberos-sec"}]);
-    const cases = [
+
+    const reconCases = [
       ["nothing in storage", {}],
       ["a remembered overview", {"view2:_default": "overview"}],
       ["a remembered track", {"view2:_default": "track=web"}],
-      ["a saved scan", {"scan2:_default": SCAN}],
-      ["a worked box", {
-        "toolkit:vars": JSON.stringify({BOX: "dc01", IP: "10.10.11.50"}),
-        "toolkit:boxes": JSON.stringify(["dc01"]),
-        "scan2:dc01": SCAN, "view2:dc01": "overview",
-        "playbook2:dc01": JSON.stringify({"ad:p1s0": true}),
-      }],
     ];
-    for (const [label, seed] of cases) {
+    for (const [label, seed] of reconCases) {
       const h = bootSeeded(seed);
       try {
         assert.deepEqual(h.errors, [], "script errors on load with " + label);
@@ -822,6 +821,27 @@ if (JSDOM) {
         const active = h.d.querySelector(".track-pill.active");
         assert.equal(active && active.dataset.id, "recon",
           "recon is not the highlighted pill with " + label);
+      } finally { h.window.close(); }
+    }
+
+    const boardCases = [
+      ["a saved scan", {"scan2:_default": SCAN}],
+      ["a worked box", {
+        "toolkit:vars": JSON.stringify({BOX: "dc01", IP: "10.10.11.50"}),
+        "toolkit:boxes": JSON.stringify(["dc01"]),
+        "scan2:dc01": SCAN, "view2:dc01": "overview",
+        "playbook2:dc01": JSON.stringify({"ad:p1s0": true}),
+      }],
+    ];
+    for (const [label, seed] of boardCases) {
+      const h = bootSeeded(seed);
+      try {
+        assert.deepEqual(h.errors, [], "script errors on load with " + label);
+        assert.equal(h.d.getElementById("thName").textContent, "Overview",
+          "did not open on the board with " + label);
+        const active = h.d.querySelector(".track-pill.active");
+        assert.equal(active && active.dataset.id, "__overview",
+          "overview is not the highlighted pill with " + label);
       } finally { h.window.close(); }
     }
   });
