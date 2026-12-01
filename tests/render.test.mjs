@@ -185,6 +185,24 @@ if (JSDOM) {
     window.close();
   });
 
+  test("untagged commands are inferred into a phase, not all left as Misc", () => {
+    // Upstream tags under half the commands with a #cat/ phase. build-arsenal.sh
+    // infers one for the untagged rest where it is unambiguous (scan/enum tools
+    // -> Recon; crack/injection tools and their sections -> Attack) and leaves
+    // the genuinely miscellaneous in Misc. This guards that inference against a
+    // regression that would dump everything back into Misc. Thresholds are loose
+    // so a pinned-commit move does not break them on a small upstream change.
+    const {window, d, errors} = boot("arsenal.html");
+    assert.deepEqual(errors, [], "script errors on load");
+    const rows = cat => d.querySelectorAll('.cmd[data-cat="' + cat + '"]').length;
+    const misc = rows("MISC"), recon = rows("RECON"), attack = rows("ATTACK");
+    // without inference every untagged command is Misc (~565); with it, far fewer
+    assert.ok(misc < 520, "too many commands still Misc (" + misc + "); did inference stop running?");
+    assert.ok(recon > 160, "recon is under-populated (" + recon + "); inference may be broken");
+    assert.ok(attack > 220, "attack is under-populated (" + attack + "); inference may be broken");
+    window.close();
+  });
+
   test("findings are editable, persist, and flow into the write-up", () => {
     const {window, d} = boot("playbook.html");
     const box = d.getElementById("v_BOX");
