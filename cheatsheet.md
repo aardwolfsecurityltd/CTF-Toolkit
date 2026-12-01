@@ -1,5 +1,7 @@
 # Pentest syntax cheat sheet
 
+One-page syntax glance, grouped by port and phase — print it for an offline copy. Work a box end to end in the **playbook**; search any command in the **arsenal**.
+
 Placeholders: `<ip>` target, `<host>` hostname/FQDN, `<user>` `<pass>` creds, `<domain>` AD domain, `<lhost>` your VPN IP, `<lport>` your listener port.
 
 Set these once per box and reuse:

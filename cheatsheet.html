@@ -139,7 +139,7 @@ code{font-family:var(--mono);font-size:12.5px;color:#d7e3f4;background:var(--ele
 <div class="focus" aria-label="Focus on your open ports">
   <span class="vlabel">focus</span>
   <div class="vfield" style="flex:1 1 220px"><label for="ports">open ports</label><input id="ports" placeholder="22,80,445 — collapse to just these services" autocomplete="off"></div>
-  <button type="button" class="fbtn" id="useScan">use my scan</button>
+  <button type="button" class="fbtn" id="useScan">from my scan</button>
   <button type="button" class="fbtn" id="clearFocus">show all</button>
   <span class="hint" id="focusHint"></span>
 </div>
@@ -148,6 +148,7 @@ code{font-family:var(--mono);font-size:12.5px;color:#d7e3f4;background:var(--ele
   <nav class="toc" id="toc" aria-label="Sections"><a href="#scope-and-tool-rules-read-this-first">Scope and tool rules (read this first)</a><a href="#port-scanning">Port scanning</a><a href="#ftp-21">FTP (21)</a><a href="#ssh-22">SSH (22)</a><a href="#smtp-25">SMTP (25)</a><a href="#dns-53">DNS (53)</a><a href="#web-80-443-8080">Web (80/443/8080/...)</a><a href="#smb-139-445">SMB (139/445)</a><a href="#snmp-161-udp">SNMP (161/udp)</a><a href="#ldap-389-636">LDAP (389/636)</a><a href="#databases">Databases</a><a href="#rdp-winrm">RDP / WinRM</a><a href="#active-directory-88-present-dc">Active Directory (88 present = DC)</a><a href="#reverse-shells">Reverse shells</a><a href="#upgrade-a-dumb-shell-to-a-full-tty">Upgrade a dumb shell to a full TTY</a><a href="#file-transfer">File transfer</a><a href="#privilege-escalation-first-moves">Privilege escalation, first moves</a><a href="#container-escape">Container escape</a><a href="#password-cracking">Password cracking</a><a href="#searchsploit">searchsploit</a><a href="#the-loop-to-run-on-every-box">The loop to run on every box</a></nav>
   <article id="doc">
 <h1 id="pentest-syntax-cheat-sheet">Pentest syntax cheat sheet</h1>
+<p>One-page syntax glance, grouped by port and phase — print it for an offline copy. Work a box end to end in the <strong>playbook</strong>; search any command in the <strong>arsenal</strong>.</p>
 <p>Placeholders: <code>&lt;ip&gt;</code> target, <code>&lt;host&gt;</code> hostname/FQDN, <code>&lt;user&gt;</code> <code>&lt;pass&gt;</code> creds, <code>&lt;domain&gt;</code> AD domain, <code>&lt;lhost&gt;</code> your VPN IP, <code>&lt;lport&gt;</code> your listener port.</p>
 <p>Set these once per box and reuse:</p>
 <div class="block"><button class="copy" type="button" aria-label="Copy this block">copy</button><pre class="lang-bash"><code>export IP=10.10.10.10
