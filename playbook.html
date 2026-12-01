@@ -540,7 +540,7 @@ body.overlay-open{overflow:hidden}
   <div class="bar-inner">
     <div class="bar-top">
       <h1>box playbook</h1>
-      <span class="sub">CTF boxes, lab machines and authorised engagements — set your targets once, then work a track or reach for a tool</span>
+      <span class="sub">Work one box end to end: targets, tracks, tools, the write-up. Look a command up in the <b>arsenal</b>; print a one-page glance from the <b>cheat sheet</b>.</span>
     </div>
     <div class="boxbar">
       <label class="pill-label" for="boxPick" style="width:auto;padding:0">box</label>
@@ -3683,18 +3683,25 @@ function applyView(v){
     return false;
   }finally{_applyingView=false;}
 }
-// Recon is where you start, so that is where the page opens -- always, and not
-// only on a first-ever visit. This used to defer to the remembered view and to
-// fall back to the board whenever a scan existed, which between them meant the
-// page opened on recon exactly once and never again.
+// Where the page opens when the URL carries no hash. A box that already has a
+// parsed scan opens on the routed Overview board -- once the box is known, that
+// is where the work is -- while a fresh box opens on recon, where you start.
+// (currentView() does the branching; LANDING_VIEW is the no-scan default.)
 //
-// A hash in the URL still wins, so deep links stay shareable and a reload puts
+// This keys off scan presence ALONE, never the remembered view. An earlier
+// version deferred to view2 and so opened on recon exactly once and never
+// again; keying off the scan avoids that trap and still lets a known box skip
+// the recon wall.
+//
+// A hash in the URL always wins, so deep links stay shareable and a reload puts
 // you back where you were. view2 is still written: the hashchange handler uses
 // it to tell a hash it set itself from one you navigated to.
 const LANDING_VIEW="track=recon";
 function currentView(){
   const h=(location.hash||"").replace(/^#/,"");
-  return h||LANDING_VIEW;
+  if(h)return h;
+  try{if(loadScan().length)return "overview";}catch(_){}
+  return LANDING_VIEW;
 }
 
 // ---------- live cues in the stuck panel ----------
