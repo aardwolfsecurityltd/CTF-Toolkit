@@ -17,7 +17,12 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Syntax check
-        run: bash -n enum.sh build-arsenal.sh build-cheatsheet.sh release.sh
+        # One file per call: `bash -n a.sh b.sh` only parses a.sh and passes
+        # the rest to it as arguments.
+        run: |
+          for f in enum.sh build-arsenal.sh build-cheatsheet.sh release.sh; do
+            bash -n "$f"
+          done
 
       # All four are clean at default severity; keep them that way.
       - name: ShellCheck
