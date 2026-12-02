@@ -49,19 +49,26 @@ across the top, so you can move between them without going back to the launcher.
 - **cheatsheet.html** — the quick reference, grouped by port and by phase, with a section
   index and print styles. Generated from **cheatsheet.md**, which is still there if you
   would rather read the markdown in your notes app.
+- **catalogue.html** — recommended practice boxes grouped by certification (eJPT, OSCP,
+  PNPT, CPTS) across HackTheBox, TryHackMe, Proving Grounds and VulnHub. Filter by platform,
+  OS or difficulty, tick off what you finish, and hit **to playbook** to open a box in the
+  playbook with its name already set. Generated from **catalog/\*.txt**; the OSCP list is
+  the LainKusanagi OSCP-like set, refreshed from a pinned upstream commit.
 - **enum.sh** — first-pass enumeration runner. Scans, then fires the right per-service
   tools, printing and logging every command. Usage: `./enum.sh <ip>`
 - **build-arsenal.sh** — rebuilds arsenal.html from a pinned upstream commit.
 - **build-cheatsheet.sh** — renders cheatsheet.md to cheatsheet.html.
+- **build-catalogue.sh** — renders catalog/\*.txt to catalogue.html. `--refresh-oscp`
+  rebuilds the OSCP list from the pinned upstream commit; `--latest-oscp` moves the pin.
 - **release.sh** — merges the open pull request, tags the release and pushes the tag.
   Reads the version out of the merged code rather than taking one on the command line,
-  and refuses to release if CI is not green, the five version stamps disagree, or the
+  and refuses to release if CI is not green, the six version stamps disagree, or the
   tag already exists. `./release.sh --dry-run` runs every check and changes nothing.
 
 ## Setup
 
 ```
-chmod +x enum.sh build-arsenal.sh build-cheatsheet.sh release.sh
+chmod +x enum.sh build-arsenal.sh build-cheatsheet.sh build-catalogue.sh release.sh
 ```
 
 Open index.html in a browser. If the exploit suggester's live NVD lookup is blocked by the
@@ -173,7 +180,7 @@ The shell scripts obviously only run locally.
 
 ## Versions
 
-`v1.13.0`. The version shows in the nav bar of every page, so you can tell whether an
+`v1.14.0`. The version shows in the nav bar of every page, so you can tell whether an
 offline copy is current. Tagging `v*` builds an offline zip and attaches it to the release;
 the repo does not carry a bundle that can go stale.
 
@@ -190,4 +197,8 @@ enforces it, and `node --test tests/*.test.mjs` runs the page tests.
 
 MIT — see [LICENSE](LICENSE). The command set in `arsenal.html` is generated from the
 [Orange Cyberdefense arsenal](https://github.com/Orange-Cyberdefense/arsenal), which carries
-its own licence.
+its own licence. The OSCP list in the catalogue is the LainKusanagi OSCP-like set, sourced
+from [MAX-P0W3R/OSCP-machine-generator](https://github.com/MAX-P0W3R/OSCP-machine-generator)
+(MIT); the eJPT, PNPT and CPTS lists are curated in `catalog/*.txt`. Box names and metadata
+are referenced for study only — this project is not affiliated with HackTheBox, TryHackMe,
+OffSec or TCM Security.

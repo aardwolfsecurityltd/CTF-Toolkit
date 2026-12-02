@@ -60,8 +60,9 @@ h1{font-family:var(--mono);font-size:20px;margin:0;letter-spacing:.3px}
   <a href="playbook.html">playbook</a>
   <a href="arsenal.html">arsenal</a>
   <a href="cheatsheet.html">cheat sheet</a>
+  <a href="catalogue.html">catalogue</a>
   <span class="sep"></span>
-  <span class="ver">v1.13.0</span>
+  <span class="ver">v1.14.0</span>
 </nav>
 
 <div class="wrap">
@@ -86,6 +87,12 @@ h1{font-family:var(--mono);font-size:20px;margin:0;letter-spacing:.3px}
       <div class="file">cheatsheet.html</div>
       <div class="desc">The essentials, by service. Fills in your target variables, and can collapse to just the ports your box has open (paste them, or pull them from your playbook scan) &mdash; the box on one screen, or one printed page. Full workflow is the playbook; every command is the arsenal.</div>
     </a>
+
+    <a class="card span" href="catalogue.html" style="--c:#f0abfc">
+      <div class="name"><span class="dot"></span>Box catalogue</div>
+      <div class="file">catalogue.html</div>
+      <div class="desc">Recommended practice boxes grouped by certification &mdash; eJPT, OSCP, PNPT and CPTS &mdash; across HackTheBox, TryHackMe, Proving Grounds and VulnHub. Filter by platform, OS or difficulty, tick off what you finish, and open any box straight in the playbook with its name set. The OSCP list tracks the LainKusanagi OSCP-like set; the rest are curated in <code>catalog/*.txt</code>.</div>
+    </a>
   </div>
 
   <div class="sec">shell</div>
@@ -101,11 +108,17 @@ h1{font-family:var(--mono);font-size:20px;margin:0;letter-spacing:.3px}
       <div class="file">build-arsenal.sh</div>
       <div class="desc">Rebuilds the arsenal reference from a pinned upstream commit, so the page is reproducible. <code>./build-arsenal.sh --latest</code> moves the pin forward.</div>
     </a>
+
+    <a class="card" href="build-catalogue.sh" style="--c:#f0abfc">
+      <div class="name"><span class="dot"></span>Catalogue build</div>
+      <div class="file">build-catalogue.sh</div>
+      <div class="desc">Renders the box catalogue from <code>catalog/*.txt</code>. <code>./build-catalogue.sh --refresh-oscp</code> rebuilds the OSCP list from the pinned upstream; <code>--latest-oscp</code> moves the pin.</div>
+    </a>
   </div>
 
   <p class="foot">Authorised testing only &mdash; systems you own, a lab you are registered with, or an engagement with a signed scope.<br>
   Some entries (sqlmap, automated exploitation, Metasploit beyond the permitted box) are out of bounds on certification exams such as the OSCP; the tools flag these where relevant.<br>
-  <b>Your work is saved in this browser only.</b> Clearing site data deletes it &mdash; use <code>export box</code> in the playbook to keep a copy.</p>
+  <b>Your work is saved in this browser only.</b> Clearing site data deletes it &mdash; use <code>export toolkit</code> in the playbook to back up every box, variable and catalogue tick in one file.</p>
 </div>
 </body>
 </html>

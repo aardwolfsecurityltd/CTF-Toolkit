@@ -2,7 +2,7 @@
 #
 # release.sh — merge the open pull request, tag the release, push the tag.
 #
-# The version is NOT invented here. Every change already bumps it in the five
+# The version is NOT invented here. Every change already bumps it in the six
 # source files (CI fails otherwise, because the generated pages would stop
 # reproducing), so by release time the number is sitting in the merged code.
 # This script reads it, checks every file agrees, and records it as a tag.
@@ -114,7 +114,7 @@ ok "APP_VERSION is $version"
 
 # every file that carries the version must agree, or the release is half-stamped
 mismatch=0
-for f in README.md index.html build-arsenal.sh build-cheatsheet.sh; do
+for f in README.md index.html build-arsenal.sh build-cheatsheet.sh build-catalogue.sh; do
   if at "$f" | grep -q "v$version"; then
     ok "$f says $tag"
   else

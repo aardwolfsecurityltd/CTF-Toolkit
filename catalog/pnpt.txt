@@ -1,0 +1,29 @@
+# PNPT — practice boxes (TCM Security)
+# The PNPT exam is an external-to-internal engagement that turns on Active
+# Directory and pivoting, so this set is AD- and pivot-heavy: HTB AD machines
+# and the TryHackMe AD / post-exploitation rooms the community points PNPT
+# candidates at.
+# Community-curated and maintained in this repo. OS/difficulty are best-effort;
+# correct a line and re-run ./build-catalogue.sh. Pull requests welcome.
+# Format: name|platform|os|difficulty   (platform: PG/HTB/THM/VulnHub)
+
+# --- HTB Active Directory ---
+Active|HTB|Windows|Easy
+Forest|HTB|Windows|Easy
+Sauna|HTB|Windows|Easy
+Monteverde|HTB|Windows|Medium
+Resolute|HTB|Windows|Medium
+Cascade|HTB|Windows|Medium
+Blackfield|HTB|Windows|Hard
+Return|HTB|Windows|Easy
+Support|HTB|Windows|Easy
+Intelligence|HTB|Windows|Medium
+
+# --- TryHackMe AD / pivoting / post-exploitation ---
+Attacktive Directory|THM|Windows|Medium
+Vulnnet Roasted|THM|Windows|Easy
+Enterprise|THM|Windows|Hard
+Post-Exploitation Basics|THM|Windows|Easy
+Wreath|THM|Mixed|Medium
+Throwback|THM|Windows|Medium
+Holo|THM|Windows|Hard

@@ -1,0 +1,42 @@
+# eJPT / beginner — ramp-up boxes before OSCP
+# A gentle on-ramp: HTB's own Starting Point tiers (published by Hack The Box)
+# plus widely-recommended beginner TryHackMe rooms.
+# Community-curated and maintained in this repo. OS/difficulty are best-effort;
+# correct a line and re-run ./build-catalogue.sh. Pull requests welcome.
+# Format: name|platform|os|difficulty   (platform: PG/HTB/THM/VulnHub)
+
+# --- HTB Starting Point (Tier 0-2) ---
+Meow|HTB|Linux|Easy
+Fawn|HTB|Linux|Easy
+Dancing|HTB|Windows|Easy
+Redeemer|HTB|Linux|Easy
+Explosion|HTB|Windows|Easy
+Preignition|HTB|Linux|Easy
+Mongod|HTB|Linux|Easy
+Synced|HTB|Linux|Easy
+Appointment|HTB|Linux|Easy
+Sequel|HTB|Linux|Easy
+Crocodile|HTB|Linux|Easy
+Responder|HTB|Windows|Easy
+Three|HTB|Linux|Easy
+Archetype|HTB|Windows|Easy
+Oopsie|HTB|Linux|Easy
+Vaccine|HTB|Linux|Easy
+Unified|HTB|Linux|Easy
+Included|HTB|Linux|Easy
+Markup|HTB|Windows|Easy
+Base|HTB|Linux|Easy
+
+# --- Beginner TryHackMe rooms ---
+Blue|THM|Windows|Easy
+Basic Pentesting|THM|Linux|Easy
+Vulnversity|THM|Linux|Easy
+Kenobi|THM|Linux|Easy
+Pickle Rick|THM|Linux|Easy
+RootMe|THM|Linux|Easy
+Simple CTF|THM|Linux|Easy
+Agent Sudo|THM|Linux|Easy
+Ice|THM|Windows|Easy
+Blaster|THM|Windows|Easy
+Bounty Hacker|THM|Linux|Easy
+Brooklyn Nine Nine|THM|Linux|Easy
