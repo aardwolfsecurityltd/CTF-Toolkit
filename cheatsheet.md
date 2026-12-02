@@ -504,6 +504,41 @@ ssh -R 1080 -N <user>@$LHOST                   # older boxes: plink.exe -ssh -l 
 netsh interface portproxy add v4tov4 listenport=9999 connectaddress=<internal> connectport=3389   # admin, no upload
 ```
 
+## Log analysis and triage
+
+The one flag that matters is `grep -H`: it prints the filename with every match, so you know which log a line came from. Searching a directory with `-r` turns it on automatically. Add `-n` for line numbers, `-i` to ignore case, `-E` for extended regex.
+
+```bash
+# search every log at once - -r implies -H, so each hit is prefixed  file:line:match
+grep -rniE 'error|fail|denied|password|refused' /var/log 2>/dev/null
+grep -rn 'Accepted password\|Failed password' /var/log/auth.log*   # SSH logins, good and bad
+grep -rl 'api_key' /var/log /etc /home 2>/dev/null                 # -l: just the filenames that match
+zgrep -Hi 'sudo' /var/log/auth.log*            # rotated .gz logs: zgrep/zcat/zless read them as-is
+tail -f /var/log/syslog | grep --line-buffered -i denied           # follow a live log, filtered
+```
+
+Pull fields out of a line once you have found it - `cut` by delimiter, `awk` by column, then `sort | uniq -c | sort -rn` to rank:
+
+```bash
+# failed SSH logins -> source IPs, counted, most frequent first
+grep 'Failed password' /var/log/auth.log | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn
+awk '{print $7}' /var/log/apache2/access.log | sort | uniq -c | sort -rn | head   # top URLs (field 7, common log fmt)
+awk '{print $1}' /var/log/apache2/access.log | sort | uniq -c | sort -rn | head   # top talkers (field 1 = client IP)
+sed -n '/10:00:00/,/10:05:00/p' /var/log/apache2/access.log        # inclusive time window between two patterns
+grep -vE '/(nologin|false)$' /etc/passwd | cut -d: -f1,7            # accounts with a real shell
+```
+
+Tie several logs together - keeping `-H` across a glob lets you tell an auth failure from a cron run from a web hit in one pass:
+
+```bash
+grep -HniE 'session opened|cron|CMD' /var/log/auth.log /var/log/syslog /var/log/cron* 2>/dev/null
+last -f /var/log/wtmp; lastb 2>/dev/null       # successful / failed logins are logs too (wtmp/btmp)
+cat ~/.bash_history ~/.*_history 2>/dev/null   # creds, hostnames and the next pivot people typed
+journalctl -u ssh --no-pager | grep -i accepted   # systemd journal, same idea, no flat file
+```
+
+Reminder: on a box you have popped, logs are where creds, cron jobs, internal hostnames and the next pivot hide. Read `/var/log`, every `*_history` and the journal before you reach for an exploit.
+
 ## Container escape
 
 ```bash

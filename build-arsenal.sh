@@ -256,30 +256,31 @@ TPL=r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arsenal reference</title>
 <meta name="description" content="Over a thousand penetration-testing commands from the Orange Cyberdefense arsenal, searchable and colour-coded by engagement phase. Fills in your target variables and runs entirely offline.">
-<meta name="theme-color" content="#0f1319">
+<meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Arsenal reference — pentest toolkit">
 <meta property="og:description" content="Over a thousand commands, searchable and colour-coded by engagement phase, with your target variables filled in.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1319%22%2F%3E%3Cpath%20d%3D%22M9%2011l5%205-5%205%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2021h6%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
-  --bg:#0f1319; --surface:#141a22; --elev:#1a212c; --line:#2a3342;
-  --ink:#e7ebf2; --muted:#8b95a7; --faint:#7c8798;
-  --accent:#5aa2ff;
+  --bg:#09090b; --surface:#131316; --elev:#1c1c21; --line:#27272a;
+  --ink:#f4f4f5; --muted:#a1a1aa; --faint:#71717a;
+  --accent:#38bdf8;
   --mono:ui-monospace,"JetBrains Mono","Cascadia Code","IBM Plex Mono",Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --glow:radial-gradient(ellipse 85% 440px at 50% -80px,rgba(56,189,248,.10),transparent 72%); --glass:rgba(9,9,11,.82); --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 34px -22px rgba(0,0,0,.72);
   --bar:104px;
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--bar) + 8px)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+body{margin:0;background:var(--bg) var(--glow) no-repeat fixed;color:var(--ink);font-family:var(--sans);
   font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 
 /* ---- shared top nav ---- */
 .topnav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:7px 20px;
-  background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
 .topnav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
 .topnav a:hover{color:var(--ink);background:var(--elev)}
 .topnav a[aria-current="page"]{color:var(--ink);background:var(--elev)}
@@ -298,12 +299,12 @@ a{color:var(--accent)}
   font-family:var(--mono);font-size:12.5px;width:100%;min-width:0}
 .vfield:focus-within{border-color:var(--accent)}
 .ph{border-radius:3px;padding:0 2px}
-.ph.filled{color:var(--accent);background:rgba(90,162,255,.13)}
+.ph.filled{color:var(--accent);background:rgba(56,189,248,.13)}
 .actions{display:flex;gap:6px;align-items:center;flex:none}
 .act{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--elev);
   border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer}
 .act:hover{color:var(--ink);border-color:var(--faint)}
-.act.ok{color:#0b0f14;background:#34d399;border-color:#34d399}
+.act.ok{color:#09090b;background:#34d399;border-color:#34d399}
 
 /* ---- sticky command bar (the hero is the prompt) ---- */
 .bar{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--bg) 70%,rgba(15,19,25,.92));
@@ -312,7 +313,7 @@ a{color:var(--accent)}
 .prompt{display:flex;align-items:center;gap:10px;background:var(--surface);
   border:1px solid var(--line);border-radius:8px;padding:11px 14px;
   transition:border-color .12s,box-shadow .12s}
-.prompt:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(90,162,255,.16)}
+.prompt:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.16)}
 .prompt .glyph{color:var(--accent);font-family:var(--mono);font-weight:700;font-size:17px;line-height:1}
 #q{flex:1;background:transparent;border:0;outline:0;color:var(--ink);
   font-family:var(--mono);font-size:15px;letter-spacing:.1px}
@@ -330,7 +331,7 @@ a{color:var(--accent)}
 .chip .n{color:var(--faint);font-size:11px}
 .chip:hover{color:var(--ink);border-color:var(--faint)}
 .chip.active{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600}
-.chip[data-cat]:not([data-cat="ALL"]).active{background:var(--c);border-color:var(--c);color:#0b0f14}
+.chip[data-cat]:not([data-cat="ALL"]).active{background:var(--c);border-color:var(--c);color:#09090b}
 .chip[data-cat]:not([data-cat="ALL"]).active .n{color:rgba(11,15,20,.6)}
 select{font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface);
   border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer}
@@ -360,22 +361,22 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 120px}
 .group-count{color:var(--faint);font-weight:400}
 
 .cmd{border-left:2px solid var(--c);padding:11px 0 11px 14px;
-  border-bottom:1px solid rgba(42,51,66,.5)}
+  border-bottom:1px solid rgba(39,39,42,.5)}
 .cmd .desc{color:var(--ink);font-size:13.5px;margin-bottom:6px;max-width:74ch}
 .line{display:flex;align-items:flex-start;gap:10px;background:var(--surface);
   border:1px solid var(--line);border-radius:6px;padding:9px 11px}
-.line code{font-family:var(--mono);font-size:13px;color:#d7e3f4;white-space:pre-wrap;
+.line code{font-family:var(--mono);font-size:13px;color:#e4e4e7;white-space:pre-wrap;
   word-break:break-word;flex:1;line-height:1.55}
 .copy{flex:none;font-family:var(--mono);font-size:11px;color:var(--muted);
   background:var(--elev);border:1px solid var(--line);border-radius:5px;
   padding:3px 9px;cursor:pointer;transition:.12s}
 .copy:hover{color:var(--ink);border-color:var(--faint)}
-.copy.ok{color:#0b0f14;background:#34d399;border-color:#34d399}
+.copy.ok{color:#09090b;background:#34d399;border-color:#34d399}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .badge{font-family:var(--mono);font-size:10.5px;padding:1.5px 7px;border-radius:4px;
   border:1px solid var(--line);color:var(--muted);letter-spacing:.2px}
 .badge.cat{color:var(--c);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
-.badge.port{color:#cbd5e1}
+.badge.port{color:#d4d4d8}
 .badge.proto,.badge.plat{color:var(--muted)}
 
 .empty{display:none;text-align:center;color:var(--muted);padding:80px 20px;
@@ -401,7 +402,7 @@ main{max-width:1180px;margin:0 auto;padding:8px 20px 120px}
   <a href="cheatsheet.html">cheat sheet</a>
   <a href="catalogue.html">catalogue</a>
   <span class="sep"></span>
-  <span class="ver">v1.15.0</span>
+  <span class="ver">v1.16.0</span>
 </nav>
 
 <div class="bar">

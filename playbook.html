@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Box playbook</title>
 <meta name="description" content="A guided playbook for CTF boxes, lab machines and authorised engagements: switchable attack tracks, a scan planner, a reverse-shell generator, an exploit suggester and an evidence-backed write-up generator. Runs entirely offline.">
-<meta name="theme-color" content="#0f1319">
+<meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Box playbook — pentest toolkit">
 <meta property="og:description" content="Switchable attack tracks, a scan planner, an exploit suggester and a write-up generator for CTF boxes, lab machines and authorised engagements.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1319%22%2F%3E%3Cpath%20d%3D%22M9%2011l5%205-5%205%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2021h6%22%20fill%3D%22none%22%20stroke%3D%22%23c084fc%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1319%22%2F%3E%3Cpath%20d%3D%22M9%2011l5%205-5%205%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2021h6%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
-  --bg:#0f1319; --surface:#141a22; --elev:#1a212c; --line:#2a3342;
-  --ink:#e7ebf2; --muted:#8b95a7; --faint:#7c8798;
-  --accent:#5aa2ff;
+  --bg:#09090b; --surface:#131316; --elev:#1c1c21; --line:#27272a;
+  --ink:#f4f4f5; --muted:#a1a1aa; --faint:#71717a;
+  --accent:#38bdf8;
   --mono:ui-monospace,"JetBrains Mono","Cascadia Code","IBM Plex Mono",Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --glow:radial-gradient(ellipse 85% 440px at 50% -80px,rgba(56,189,248,.10),transparent 72%); --glass:rgba(9,9,11,.82); --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 34px -22px rgba(0,0,0,.72);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+body{margin:0;background:var(--bg) var(--glow) no-repeat fixed;color:var(--ink);font-family:var(--sans);
   font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 code,kbd{font-family:var(--mono)}
@@ -30,7 +31,7 @@ code,kbd{font-family:var(--mono)}
 
 /* ---------- shared top nav ---------- */
 .topnav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:7px 20px;
-  background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px}
 .topnav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
 .topnav a:hover{color:var(--ink);background:var(--elev)}
 .topnav a[aria-current="page"]{color:var(--ink);background:var(--elev)}
@@ -53,7 +54,7 @@ code,kbd{font-family:var(--mono)}
 .field input::placeholder{color:var(--faint)}
 .field.ip,.field.lhost{flex:1.4 1 0}
 .field.short{flex:0 1 auto}
-.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(90,162,255,.15)}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
 
 .pill-group{display:flex;align-items:flex-start;gap:11px;margin-top:9px}
 .pill-label{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.4px;flex:none;width:42px;padding-top:7px}
@@ -63,8 +64,8 @@ code,kbd{font-family:var(--mono)}
   cursor:pointer;display:flex;gap:7px;align-items:center;white-space:nowrap}
 .track-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .track-pill:hover{color:var(--ink);border-color:var(--faint)}
-.track-pill.active{color:#0b0f14;background:var(--c);border-color:var(--c);font-weight:600}
-.track-pill.active .dot{background:#0b0f14}
+.track-pill.active{color:#09090b;background:var(--c);border-color:var(--c);font-weight:600}
+.track-pill.active .dot{background:#09090b}
 
 .bar-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px;flex-wrap:wrap}
 .status{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
@@ -105,7 +106,7 @@ code,kbd{font-family:var(--mono)}
 .credtbl input:focus{border-color:var(--accent)}
 .mini{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--elev);border:1px solid var(--line);border-radius:5px;padding:4px 8px;margin-left:4px;cursor:pointer}
 .mini:hover{color:var(--ink)}
-.mini.ok{color:#0b0f14;background:#34d399;border-color:#34d399}
+.mini.ok{color:#09090b;background:#34d399;border-color:#34d399}
 #notesArea{width:100%;min-height:80px;margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:10px;resize:vertical;outline:0;line-height:1.5}
 #notesArea:focus{border-color:var(--accent)}
 .xlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
@@ -129,11 +130,11 @@ code,kbd{font-family:var(--mono)}
 
 /* ---------- phases ---------- */
 main{max-width:1280px;margin:0 auto;padding:10px 20px 150px}
-.phase{border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden;background:var(--surface)}
+.phase{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
 .phase>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:13px;padding:13px 15px;user-select:none}
 .phase>summary::-webkit-details-marker{display:none}
 .num{flex:none;width:29px;height:29px;border-radius:8px;display:grid;place-items:center;
-  font-family:var(--mono);font-weight:700;font-size:13px;color:#0b0f14;background:var(--c)}
+  font-family:var(--mono);font-weight:700;font-size:13px;color:#09090b;background:var(--c)}
 .phead{flex:1;min-width:0}
 .phead .ptitle{font-family:var(--mono);font-size:14px;font-weight:600}
 .phead .pgoal{color:var(--muted);font-size:12.5px}
@@ -145,7 +146,7 @@ main{max-width:1280px;margin:0 auto;padding:10px 20px 150px}
 .phase[open] .chev{transform:rotate(90deg)}
 .pbody{padding:2px 15px 15px;border-top:1px solid var(--line)}
 
-.step{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid rgba(42,51,66,.5)}
+.step{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid rgba(39,39,42,.5)}
 .step:last-child{border-bottom:0}
 .step .cb{flex:none;margin-top:2px}
 .step .cb input{width:16px;height:16px;accent-color:var(--c);cursor:pointer}
@@ -155,14 +156,14 @@ main{max-width:1280px;margin:0 auto;padding:10px 20px 150px}
 .step.done .step-desc{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
 .line{display:flex;align-items:flex-start;gap:10px;background:var(--bg);
   border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-top:7px}
-.cmdtext{font-family:var(--mono);font-size:13px;color:#d7e3f4;white-space:pre-wrap;word-break:break-word;flex:1;line-height:1.6}
+.cmdtext{font-family:var(--mono);font-size:13px;color:#e4e4e7;white-space:pre-wrap;word-break:break-word;flex:1;line-height:1.6}
 .tok{border-radius:3px;padding:0 3px}
-.tok.empty{color:#0b0f14;background:var(--muted);font-size:11px}
-.tok.filled{color:var(--accent);background:rgba(90,162,255,.13)}
+.tok.empty{color:#09090b;background:var(--muted);font-size:11px}
+.tok.filled{color:var(--accent);background:rgba(56,189,248,.13)}
 .copy{flex:none;font-family:var(--mono);font-size:11px;color:var(--muted);
   background:var(--elev);border:1px solid var(--line);border-radius:5px;padding:3px 9px;cursor:pointer}
 .copy:hover{color:var(--ink);border-color:var(--faint)}
-.copy.ok{color:#0b0f14;background:#34d399;border-color:#34d399}
+.copy.ok{color:#09090b;background:#34d399;border-color:#34d399}
 .look{margin-top:6px;font-size:12.5px;color:var(--muted);padding-left:11px;border-left:2px solid var(--line)}
 .look b{color:var(--ink);font-weight:600}
 .branch{margin-top:6px;font-size:12.5px;color:var(--c);font-family:var(--mono)}
@@ -181,13 +182,13 @@ main{max-width:1280px;margin:0 auto;padding:10px 20px 150px}
 /* ---------- scan planner ---------- */
 .track-pill[data-id="__planner"]{border-color:var(--accent);color:var(--accent)}
 .track-pill[data-id="__planner"] .dot{background:var(--accent)}
-.track-pill[data-id="__planner"].active{background:var(--accent);border-color:var(--accent);color:#0b0f14}
-.track-pill[data-id="__planner"].active .dot{background:#0b0f14}
+.track-pill[data-id="__planner"].active{background:var(--accent);border-color:var(--accent);color:#09090b}
+.track-pill[data-id="__planner"].active .dot{background:#09090b}
 .planner textarea{width:100%;min-height:150px;background:var(--surface);border:1px solid var(--line);
   border-radius:8px;color:var(--ink);font-family:var(--mono);font-size:13px;padding:11px 12px;resize:vertical;outline:0;line-height:1.5}
-.planner textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(90,162,255,.15)}
+.planner textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
 .planner-actions{display:flex;align-items:center;gap:12px;margin:10px 0 4px;flex-wrap:wrap}
-.genbtn{font-family:var(--mono);font-size:12.5px;color:#0b0f14;background:var(--accent);border:0;
+.genbtn{font-family:var(--mono);font-size:12.5px;color:#09090b;background:var(--accent);border:0;
   border-radius:7px;padding:7px 14px;cursor:pointer;font-weight:600}
 .genbtn:hover{filter:brightness(1.08)}
 .genbtn.small{font-size:11.5px;padding:5px 11px}
@@ -257,7 +258,7 @@ body.overlay-open{overflow:hidden}
 .wu-preview th,.wu-preview td{border:1px solid var(--line);padding:5px 8px;text-align:left;color:var(--ink);vertical-align:top}
 .wu-preview th{background:var(--elev);font-family:var(--mono);font-size:11px;color:var(--muted)}
 .wu-preview pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 11px;overflow:auto;margin:6px 0}
-.wu-preview code{font-family:var(--mono);font-size:12px;color:#d7e3f4;white-space:pre-wrap}
+.wu-preview code{font-family:var(--mono);font-size:12px;color:#e4e4e7;white-space:pre-wrap}
 .wu-preview img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin:8px 0;display:block}
 .wu-mode{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
 .wu-mode span{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
@@ -269,7 +270,7 @@ body.overlay-open{overflow:hidden}
 .ov-stat .v{font-family:var(--mono);font-size:15px;color:var(--ink);margin-top:3px;word-break:break-word}
 .ov-sec{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin:18px 0 8px}
 .ov-ports{display:flex;flex-wrap:wrap;gap:6px}
-.ov-port{font-family:var(--mono);font-size:12px;color:#cbd5e1;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.ov-port{font-family:var(--mono);font-size:12px;color:#d4d4d8;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 9px}
 .ov-tracks{display:flex;flex-direction:column;gap:8px}
 .ov-track{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
   border-left:3px solid var(--c);border-radius:9px;padding:10px 13px;cursor:pointer;transition:border-color .12s}
@@ -313,7 +314,7 @@ body.overlay-open{overflow:hidden}
   font-family:var(--mono);font-size:15px;padding:14px 16px;flex:none}
 .pal-list{overflow-y:auto;padding:6px}
 .pal-item{display:flex;align-items:baseline;gap:10px;padding:8px 11px;border-radius:7px;cursor:pointer}
-.pal-item .k{font-family:var(--mono);font-size:10.5px;color:#0b0f14;background:var(--c,var(--accent));
+.pal-item .k{font-family:var(--mono);font-size:10.5px;color:#09090b;background:var(--c,var(--accent));
   border-radius:4px;padding:1px 6px;flex:none}
 .pal-item .t{font-size:13px;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pal-item .s{font-family:var(--mono);font-size:11px;color:var(--faint);flex:none}
@@ -372,7 +373,7 @@ body.overlay-open{overflow:hidden}
 .fnd .title::placeholder{color:var(--faint);font-weight:400}
 .fnd select{font-family:var(--mono);font-size:11px;border-radius:6px;padding:3px 6px;cursor:pointer;
   background:var(--elev);border:1px solid var(--line);color:var(--ink);outline:0}
-.fnd select.sev{color:#0b0f14;font-weight:600;border:0}
+.fnd select.sev{color:#09090b;font-weight:600;border:0}
 .fnd select:focus{border-color:var(--accent)}
 .fnd .affected{background:transparent;border:0;border-bottom:1px dashed var(--line);outline:0;
   color:var(--muted);font-family:var(--mono);font-size:12px;padding:2px 0;width:100%}
@@ -399,8 +400,8 @@ body.overlay-open{overflow:hidden}
 /* ---------- planner drop zone ---------- */
 .drop{border:1px dashed var(--line);border-radius:8px;padding:9px 12px;margin-top:8px;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-.drop.over{border-color:var(--accent);background:rgba(90,162,255,.07)}
-.planner textarea.over{border-color:var(--accent);box-shadow:0 0 0 3px rgba(90,162,255,.15)}
+.drop.over{border-color:var(--accent);background:rgba(56,189,248,.07)}
+.planner textarea.over{border-color:var(--accent);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
 
 /* ---------- empty state ---------- */
 .empty-cta{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);
@@ -1205,7 +1206,7 @@ const TRACKS=[
 ]}
 ];
 
-const APP_VERSION="1.15.0";
+const APP_VERSION="1.16.0";
 
 // ---------- storage ----------
 // Everything lives in localStorage, so a private window or a full quota loses
@@ -1934,7 +1935,7 @@ function scanTextKey(){return "scantext:"+(VARS.BOX||"_default");}
 function saveScanText(t){store.set(scanTextKey(),t);rememberBox();}
 function loadScanText(){return store.get(scanTextKey(),"")||"";}
 function renderPlanner(){
-  openOverlay("Scan planner","__planner","#5aa2ff");
+  openOverlay("Scan planner","__planner","#38bdf8");
   plannerUI(host,true);
 }
 // The same intake, rendered either into the tool overlay or inline as the
@@ -2028,7 +2029,7 @@ function generatePlan(text,out){
 
   r.ports.forEach(p=>{
     const key=svcKey(p.port,p.service),svc=SVC[key]||SVC.unknown;
-    const det=document.createElement("details");det.className="phase";det.open=true;det.style.setProperty("--c","#5aa2ff");
+    const det=document.createElement("details");det.className="phase";det.open=true;det.style.setProperty("--c","#38bdf8");
     const sum=document.createElement("summary");
     sum.innerHTML='<span class="num">'+escapeHtml(p.port)+'</span><span class="phead"><div class="ptitle">'+svc.name+
       '</div><div class="pgoal">'+escapeHtml(p.service||"")+(p.version?" &middot; "+escapeHtml(p.version):"")+
@@ -2949,7 +2950,7 @@ function openPrintView(m){
   w.document.close();w.focus();setTimeout(()=>{try{w.print();}catch(_){}},400);
 }
 function renderWriteup(){
-  openOverlay("Write-up","__writeup","#5aa2ff");
+  openOverlay("Write-up","__writeup","#38bdf8");
 
   const mode=document.createElement("div");mode.className="wu-mode";
   const label=document.createElement("span");label.className="xnote";label.textContent="template:";mode.appendChild(label);
@@ -3043,7 +3044,7 @@ function nextMoves(){
     renderTrack(t);
     if(phase!=null)focusStep(id+":p"+phase+"s"+(step||0),true);
   };
-  const add=(mt,mw,mg,run,colour)=>out.push({mt,mw,mg,run,colour:colour||"#5aa2ff"});
+  const add=(mt,mw,mg,run,colour)=>out.push({mt,mw,mg,run,colour:colour||"#38bdf8"});
 
   if(!c.scanned){
     add("Paste your nmap output","Everything else on this page keys off it: the box type, the track order, the commands per port.",
@@ -3103,12 +3104,12 @@ function renderOverview(){
   setView("overview");
   refreshChrome();
   document.querySelectorAll(".track-pill").forEach(p=>p.classList.toggle("active",p.dataset.id==="__overview"));
-  document.documentElement.style.setProperty("--c","#5aa2ff");
+  document.documentElement.style.setProperty("--c","#38bdf8");
   document.getElementById("thName").textContent="Overview";
   document.getElementById("thBlurb").textContent=ctx.scanned
     ?"What the scan says this box is, and the few things worth doing next."
     :"Start with a scan. Everything else on the page is built from it.";
-  host.style.setProperty("--c","#5aa2ff");host.innerHTML="";
+  host.style.setProperty("--c","#38bdf8");host.innerHTML="";
 
   const ports=ctx.ports;
   const [type,why,trackId]=boxTypeOf();
@@ -3698,7 +3699,7 @@ function renderSuidXref(){
 // Nothing is ever removed: the palette and the more-row still reach all eight,
 // so a wrong guess about what you need costs one click, not a dead end.
 const TOOLS=[
-  {id:"planner", pill:"__planner", label:"Paste scan", colour:"#5aa2ff", fn:()=>renderPlanner()},
+  {id:"planner", pill:"__planner", label:"Paste scan", colour:"#38bdf8", fn:()=>renderPlanner()},
   {id:"shells",  pill:"__shells",  label:"Shells",    colour:"#34d399", fn:()=>renderShells()},
   {id:"hashes",  pill:"__hashes",  label:"Hashes",    colour:"#a3e635", fn:()=>renderHashes(),
    when:c=>c.hashes>0||c.creds>0},
@@ -3709,7 +3710,7 @@ const TOOLS=[
   {id:"suid",    pill:"__suid",    label:"SUID xref", colour:"#c084fc", fn:()=>renderSuidXref(),
    when:c=>c.shell!=="none"},
   {id:"findings", pill:"__findings", label:"Findings", colour:"#fb923c", fn:()=>renderFindings()},
-  {id:"writeup", pill:"__writeup", label:"Write-up",  colour:"#5aa2ff", fn:()=>renderWriteup()}
+  {id:"writeup", pill:"__writeup", label:"Write-up",  colour:"#38bdf8", fn:()=>renderWriteup()}
 ];
 
 // ---------- views and deep links ----------
@@ -3819,7 +3820,7 @@ let _palIndex=null,_palSel=0,_palRows=[];
 function palIndex(){
   if(_palIndex)return _palIndex;
   const out=[];
-  out.push({kind:"view",label:"Overview",sub:"where you are on this box",colour:"#5aa2ff",run:renderOverview});
+  out.push({kind:"view",label:"Overview",sub:"where you are on this box",colour:"#38bdf8",run:renderOverview});
   TOOLS.forEach(t=>out.push({kind:"tool",label:t.label,sub:"tool",colour:t.colour,run:t.fn}));
   TRACKS.forEach(t=>{
     out.push({kind:"track",label:t.name,sub:"track",colour:t.colour,run:()=>renderTrack(t)});
@@ -3840,7 +3841,7 @@ function focusStep(stepId,openOnly){
   const det=el.closest("details.phase");if(det)det.open=true;
   el.scrollIntoView({block:"center",behavior:"smooth"});
   if(!openOnly){
-    el.style.transition="background .25s";el.style.background="rgba(90,162,255,.12)";
+    el.style.transition="background .25s";el.style.background="rgba(56,189,248,.12)";
     setTimeout(()=>{el.style.background="";},1200);
   }
   const cb=el.querySelector("input[type=checkbox]");if(cb)cb.focus();
@@ -3899,7 +3900,7 @@ function palMove(d){
 
 // ---------- keyboard shortcut sheet ----------
 function renderKeys(){
-  openOverlay("Keyboard shortcuts","",  "#5aa2ff");
+  openOverlay("Keyboard shortcuts","",  "#38bdf8");
   const rows=[["Ctrl","K","command palette (also /)"],["","?","this list"],
     ["","1 – 9","switch track"],["","0","overview"],["","Esc","close a tool or the palette"],
     ["","e","expand every phase"],["","c","collapse every phase"],["","t","start / pause the timer"],
@@ -4030,7 +4031,7 @@ function renderPills(){
   const wasOpenT=tabs.classList.contains("show-all"),wasOpenO=toolsRow.classList.contains("show-all");
   tabs.innerHTML="";toolsRow.innerHTML="";
 
-  tabs.appendChild(pill("__overview","#5aa2ff","Overview","",renderOverview,false,"Overview  (press 0)"));
+  tabs.appendChild(pill("__overview","#38bdf8","Overview","",renderOverview,false,"Overview  (press 0)"));
   const scored=rankTracks();
   // Anything with a reason to be on screen is suggested; the rest still exist,
   // one click away, so browsing is never blocked.
