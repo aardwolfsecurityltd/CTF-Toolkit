@@ -44,7 +44,7 @@ for (const page of PAGES) {
 
 test("the launcher links to every tool", () => {
   const src = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  for (const f of ["playbook.html", "arsenal.html", "cheatsheet.html", "enum.sh", "build-arsenal.sh"]) {
+  for (const f of ["playbook.html", "arsenal.html", "cheatsheet.html", "catalogue.html", "enum.sh", "build-arsenal.sh", "build-catalogue.sh"]) {
     assert.ok(src.includes(f), "index.html does not link to " + f);
   }
 });

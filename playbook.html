@@ -524,6 +524,7 @@ body.overlay-open{overflow:hidden}
   <a href="playbook.html" aria-current="page">playbook</a>
   <a href="arsenal.html">arsenal</a>
   <a href="cheatsheet.html">cheat sheet</a>
+  <a href="catalogue.html">catalogue</a>
   <span class="sep"></span>
   <span class="ver" id="verStamp"></span>
   <a href="#" id="navKeys" title="Keyboard shortcuts">?</a>
@@ -546,7 +547,7 @@ body.overlay-open{overflow:hidden}
       <label class="pill-label" for="boxPick" style="width:auto;padding:0">box</label>
       <select id="boxPick" title="Switch between saved boxes"></select>
       <details class="menu" id="boxMenu">
-        <summary title="New, duplicate, delete, export or import a box">manage &#9662;</summary>
+        <summary title="New, duplicate, delete, export or import a box, or back up the whole toolkit">manage &#9662;</summary>
         <div class="menu-body">
           <button class="txtbtn" id="boxNew" type="button">new box</button>
           <button class="txtbtn" id="boxDup" type="button">duplicate this box</button>
@@ -554,10 +555,14 @@ body.overlay-open{overflow:hidden}
           <button class="txtbtn" id="boxExport" type="button">export box&hellip;</button>
           <button class="txtbtn" id="boxImport" type="button">import box&hellip;</button>
           <hr>
+          <button class="txtbtn" id="allExport" type="button">export toolkit&hellip;</button>
+          <button class="txtbtn" id="allImport" type="button">import toolkit&hellip;</button>
+          <hr>
           <button class="txtbtn danger" id="boxDel" type="button">delete this box</button>
         </div>
       </details>
       <input type="file" id="boxFile" accept="application/json,.json" hidden>
+      <input type="file" id="allFile" accept="application/json,.json" hidden>
     </div>
     <!-- BOX and IP are always needed. The rest only matter once you are firing
          a shell, working a domain or holding a credential, so they stay folded
@@ -1200,7 +1205,7 @@ const TRACKS=[
 ]}
 ];
 
-const APP_VERSION="1.13.0";
+const APP_VERSION="1.14.0";
 
 // ---------- storage ----------
 // Everything lives in localStorage, so a private window or a full quota loses
@@ -1447,6 +1452,53 @@ function importBox(file){
     }
     switchBox(name);
     toast("imported "+name);
+  };
+  fr.onerror=()=>toast("could not read that file");
+  fr.readAsText(file);
+}
+
+// ---------- export / import the whole toolkit ----------
+// A per-box export is right for handing one box to someone; this one is the
+// exam-day backup -- every saved box, the shared variables and the catalogue
+// progress in a single file, so a VM rebuild or a cleared browser is a restore
+// rather than a loss.
+function exportAll(){
+  const boxes=knownBoxes();
+  const payload={toolkit:"pentest-toolkit",kind:"toolkit",version:1,app:APP_VERSION,
+    exported:new Date().toISOString(),
+    boxIndex:boxes,
+    shared:store.json("toolkit:vars",{}),
+    wptoken:store.get("wptoken","")||"",
+    catalog:store.json("catalog:status",{}),
+    boxes:Object.fromEntries(boxes.map(n=>[n,boxState(n)]))};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="toolkit-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast("exported "+boxes.length+" box"+(boxes.length===1?"":"es"));
+}
+function importAll(file){
+  const fr=new FileReader();
+  fr.onload=()=>{
+    let d;
+    try{d=JSON.parse(String(fr.result));}catch(_){toast("that file is not valid JSON");return;}
+    if(!d||d.kind!=="toolkit"||!d.boxes){toast("not a toolkit backup");return;}
+    const names=Object.keys(d.boxes);
+    if(!confirm("Restore "+names.length+" box"+(names.length===1?"":"es")+" from this backup? Boxes with the same name will be overwritten."))return;
+    const clean=[];
+    names.forEach(n=>{
+      const name=String(n).replace(/[^A-Za-z0-9._-]/g,"-").slice(0,60);
+      if(name){writeBoxState(name,d.boxes[n]||{});clean.push(name);}
+    });
+    const idx=Array.isArray(d.boxIndex)?d.boxIndex.map(x=>String(x)):clean;
+    store.setJson("toolkit:boxes",[...new Set([...boxIndex(),...clean,...idx])]);
+    if(d.shared&&typeof d.shared==="object")store.setJson("toolkit:vars",d.shared);
+    if(typeof d.wptoken==="string"&&d.wptoken)store.set("wptoken",d.wptoken);
+    if(d.catalog&&typeof d.catalog==="object")store.setJson("catalog:status",d.catalog);
+    renderBoxPicker();
+    const cur=(VARS.BOX&&knownBoxes().includes(VARS.BOX))?VARS.BOX:(clean[0]||"");
+    switchBox(cur);
+    toast("restored "+clean.length+" box"+(clean.length===1?"":"es"));
   };
   fr.onerror=()=>toast("could not read that file");
   fr.readAsText(file);
@@ -4045,6 +4097,10 @@ document.getElementById("boxExport").onclick=exportBox;
 const boxFile=document.getElementById("boxFile");
 document.getElementById("boxImport").onclick=()=>boxFile.click();
 boxFile.addEventListener("change",()=>{if(boxFile.files[0])importBox(boxFile.files[0]);boxFile.value="";});
+document.getElementById("allExport").onclick=exportAll;
+const allFile=document.getElementById("allFile");
+document.getElementById("allImport").onclick=()=>allFile.click();
+allFile.addEventListener("change",()=>{if(allFile.files[0])importAll(allFile.files[0]);allFile.value="";});
 document.getElementById("storeWarnX").onclick=()=>{document.getElementById("storeWarn").hidden=true;};
 
 // ---------- controls ----------

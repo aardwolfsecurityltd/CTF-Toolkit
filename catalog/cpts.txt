@@ -1,0 +1,35 @@
+# CPTS — practice boxes (HTB Certified Penetration Testing Specialist)
+# CPTS leans on web application attacks, Active Directory and chained privilege
+# escalation, so this is a "CPTS-like" spread of HTB machines across web/app and
+# AD, in the spirit of the community CPTS-like / IppSec CPTS lists.
+# Community-curated and maintained in this repo. OS/difficulty are best-effort;
+# correct a line and re-run ./build-catalogue.sh. Pull requests welcome.
+# Format: name|platform|os|difficulty   (platform: PG/HTB/THM/VulnHub)
+
+# --- Web / application / Linux privesc ---
+Codify|HTB|Linux|Easy
+Cap|HTB|Linux|Easy
+Soccer|HTB|Linux|Easy
+Precious|HTB|Linux|Easy
+Bagel|HTB|Linux|Medium
+Sightless|HTB|Linux|Easy
+UpDown|HTB|Linux|Medium
+Builder|HTB|Linux|Medium
+Pollution|HTB|Linux|Hard
+MonitorsTwo|HTB|Linux|Easy
+PC|HTB|Linux|Easy
+Help|HTB|Linux|Easy
+
+# --- Active Directory / chained privilege escalation ---
+Support|HTB|Windows|Easy
+Return|HTB|Windows|Easy
+Sauna|HTB|Windows|Easy
+Forest|HTB|Windows|Medium
+Active|HTB|Windows|Easy
+Blackfield|HTB|Windows|Hard
+Intelligence|HTB|Windows|Medium
+StreamIO|HTB|Windows|Medium
+Search|HTB|Windows|Hard
+Flight|HTB|Windows|Hard
+Escape|HTB|Windows|Medium
+Manager|HTB|Windows|Medium

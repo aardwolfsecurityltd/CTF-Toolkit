@@ -20,17 +20,17 @@ jobs:
         # One file per call: `bash -n a.sh b.sh` only parses a.sh and passes
         # the rest to it as arguments.
         run: |
-          for f in enum.sh build-arsenal.sh build-cheatsheet.sh release.sh; do
+          for f in enum.sh build-arsenal.sh build-cheatsheet.sh build-catalogue.sh release.sh; do
             bash -n "$f"
           done
 
       # All four are clean at default severity; keep them that way.
       - name: ShellCheck
-        run: shellcheck enum.sh build-arsenal.sh build-cheatsheet.sh release.sh
+        run: shellcheck enum.sh build-arsenal.sh build-cheatsheet.sh build-catalogue.sh release.sh
 
       - name: Scripts are executable
         run: |
-          for f in enum.sh build-arsenal.sh build-cheatsheet.sh release.sh; do
+          for f in enum.sh build-arsenal.sh build-cheatsheet.sh build-catalogue.sh release.sh; do
             test -x "$f" || { echo "$f is not executable (git update-index --chmod=+x $f)"; exit 1; }
           done
 
@@ -92,7 +92,7 @@ jobs:
       # would notice until someone opened the page.
       - name: Inline scripts parse
         run: |
-          for f in index.html playbook.html arsenal.html cheatsheet.html 404.html; do
+          for f in index.html playbook.html arsenal.html cheatsheet.html catalogue.html 404.html; do
             node -e '
               const fs=require("fs"), src=fs.readFileSync(process.argv[1],"utf8");
               const blocks=[...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
@@ -152,5 +152,21 @@ jobs:
             diff cheatsheet.html /tmp/cheatsheet.html | head -40
             echo
             echo "Run ./build-cheatsheet.sh and commit the result."
+            exit 1
+          fi
+
+      # The catalogue renders from the committed catalog/*.txt with no network,
+      # so this is a pure generator check. The OSCP list is refreshed from a
+      # pinned upstream (./build-catalogue.sh --refresh-oscp), never in CI.
+      - name: Committed catalogue matches a fresh render
+        run: |
+          ./build-catalogue.sh /tmp/catalogue.html
+          if diff -q catalogue.html /tmp/catalogue.html >/dev/null; then
+            echo "OK: catalogue.html matches a fresh render of catalog/*.txt"
+          else
+            echo "catalogue.html is stale:"
+            diff catalogue.html /tmp/catalogue.html | head -40
+            echo
+            echo "Run ./build-catalogue.sh and commit the result."
             exit 1
           fi
