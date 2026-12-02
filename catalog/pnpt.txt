@@ -8,22 +8,22 @@
 # Format: name|platform|os|difficulty   (platform: PG/HTB/THM/VulnHub)
 
 # --- HTB Active Directory ---
-Active|HTB|Windows|Easy
-Forest|HTB|Windows|Easy
-Sauna|HTB|Windows|Easy
-Monteverde|HTB|Windows|Medium
-Resolute|HTB|Windows|Medium
-Cascade|HTB|Windows|Medium
-Blackfield|HTB|Windows|Hard
-Return|HTB|Windows|Easy
-Support|HTB|Windows|Easy
-Intelligence|HTB|Windows|Medium
+Active|HTB|AD|Easy
+Forest|HTB|AD|Easy
+Sauna|HTB|AD|Easy
+Monteverde|HTB|AD|Medium
+Resolute|HTB|AD|Medium
+Cascade|HTB|AD|Medium
+Blackfield|HTB|AD|Hard
+Return|HTB|AD|Easy
+Support|HTB|AD|Easy
+Intelligence|HTB|AD|Medium
 
 # --- TryHackMe AD / pivoting / post-exploitation ---
-Attacktive Directory|THM|Windows|Medium
-Vulnnet Roasted|THM|Windows|Easy
-Enterprise|THM|Windows|Hard
-Post-Exploitation Basics|THM|Windows|Easy
+Attacktive Directory|THM|AD|Medium
+Vulnnet Roasted|THM|AD|Easy
+Enterprise|THM|AD|Hard
+Post-Exploitation Basics|THM|AD|Easy
 Wreath|THM|Mixed|Medium
-Throwback|THM|Windows|Medium
-Holo|THM|Windows|Hard
+Throwback|THM|AD|Medium
+Holo|THM|AD|Hard

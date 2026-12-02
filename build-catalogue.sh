@@ -26,7 +26,7 @@ set -euo pipefail
 
 # The toolkit version, shown in the page nav. Kept in step with the other
 # pages; release.sh checks every source file agrees on it.
-CATALOGUE_VERSION="v1.14.0"
+CATALOGUE_VERSION="v1.15.0"
 
 # Pinned upstream commit for the OSCP list. Moved by --latest-oscp; not by hand.
 OSCP_COMMIT="bca54fe5b44a58e08ce7454ad15e272fb68c0f9a"
@@ -114,7 +114,7 @@ import os, html, urllib.parse
 
 SRC_DIR = os.environ["SRC_DIR"]
 OUT = os.environ["OUT"]
-VERSION = os.environ["VER"]   # e.g. "v1.14.0"
+VERSION = os.environ["VER"]   # e.g. "v1.15.0"
 
 # Cert tracks, in learning order. Each names its source file and a one-line
 # blurb; the blurb is the only editorial text, everything else is box data.
@@ -127,6 +127,24 @@ CERTS = [
 
 PLAT_COLOR = {"HTB": "#9fef00", "THM": "#c74634", "PG": "#5aa2ff", "VulnHub": "#f59e0b"}
 DIFF_COLOR = {"Easy": "#34d399", "Medium": "#f59e0b", "Hard": "#ef4444"}
+
+# Box "type". The lists carry a few spellings (upstream uses "Active directory");
+# this folds them to one canonical label so the type filter is consistent. New
+# types (Mac, BSD, ...) just need a row here and they appear automatically.
+OS_ALIASES = {
+    "linux": "Linux", "windows": "Windows",
+    "ad": "AD", "active directory": "AD", "activedirectory": "AD",
+    "mac": "Mac", "macos": "Mac", "osx": "Mac", "mac os": "Mac",
+    "bsd": "BSD", "freebsd": "BSD", "openbsd": "BSD", "netbsd": "BSD",
+    "mixed": "Mixed", "other": "Other",
+}
+# The order the type chips appear in; only types actually present are shown.
+OS_ORDER = ["Linux", "Windows", "AD", "Mac", "BSD", "Mixed", "Other"]
+OS_COLOR = {"Linux": "#2dd4bf", "Windows": "#5aa2ff", "AD": "#c084fc",
+            "Mac": "#e879a6", "BSD": "#f59e0b", "Mixed": "#94a3b8", "Other": "#8b95a7"}
+
+def norm_os(osv):
+    return OS_ALIASES.get(osv.strip().lower(), osv.strip() or "Other")
 
 def search_url(name, plat):
     # A neutral web search, not a writeup link: deep links rot and linking
@@ -148,24 +166,27 @@ def read_list(key):
         if len(parts) < 4 or not parts[0]:
             continue
         name, plat, osv, diff = parts[0], parts[1], parts[2], parts[3]
-        boxes.append((name, plat, osv, diff))
+        boxes.append((name, plat, norm_os(osv), diff))
     return boxes
 
 sections = []
 total_all = 0
+present_os = set()
 for key, label, blurb in CERTS:
     boxes = read_list(key)
     total_all += len(boxes)
     rows = []
     for name, plat, osv, diff in boxes:
+        present_os.add(osv)
         pc = PLAT_COLOR.get(plat, "#8b95a7")
         dc = DIFF_COLOR.get(diff, "#8b95a7")
+        oc = OS_COLOR.get(osv, "#8b95a7")
         rows.append(
             '<div class="box" data-cert="%s" data-name="%s" data-plat="%s" data-os="%s" data-diff="%s">'
             '<button class="status" type="button" title="Click to cycle: to do / working / done">to do</button>'
             '<span class="bname">%s</span>'
             '<span class="badge plat" style="--c:%s">%s</span>'
-            '<span class="badge os">%s</span>'
+            '<span class="badge os" style="--c:%s">%s</span>'
             '<span class="badge diff" style="--c:%s">%s</span>'
             '<a class="srch" href="%s" target="_blank" rel="noopener noreferrer" title="Search for this box">search &#8599;</a>'
             '<button class="load" type="button" title="Create this box in the playbook and open it">to playbook &#8594;</button>'
@@ -174,7 +195,7 @@ for key, label, blurb in CERTS:
                 html.escape(name, quote=True), html.escape(plat, quote=True),
                 html.escape(osv, quote=True), html.escape(diff, quote=True),
                 html.escape(name), pc, html.escape(plat),
-                html.escape(osv), dc, html.escape(diff),
+                oc, html.escape(osv), dc, html.escape(diff),
                 html.escape(search_url(name, plat), quote=True),
             )
         )
@@ -195,6 +216,13 @@ for key, label, blurb in CERTS:
 NAV_CERTS = "".join(
     '<button class="chip cert" data-cert="%s" type="button">%s</button>' % (key, html.escape(label))
     for key, label, _ in CERTS
+)
+
+# Type chips, in OS_ORDER, for the types actually present (plus any stragglers).
+os_list = [o for o in OS_ORDER if o in present_os] + sorted(present_os - set(OS_ORDER))
+OS_CHIPS = "".join(
+    '<button class="chip os" data-os="%s" type="button">%s</button>' % (html.escape(o, quote=True), html.escape(o))
+    for o in os_list
 )
 
 BODY = "\n".join(sections)
@@ -286,7 +314,7 @@ a{color:var(--accent)}
   border:1px solid var(--line);color:var(--muted)}
 .badge.plat{color:var(--c);border-color:var(--c)}
 .badge.diff{color:var(--c);border-color:var(--c)}
-.badge.os{min-width:58px;text-align:center}
+.badge.os{min-width:58px;text-align:center;color:var(--c);border-color:var(--c)}
 .box .srch{font-family:var(--mono);font-size:10.5px;color:var(--faint);text-decoration:none;flex:none;
   padding:3px 7px;border-radius:5px}
 .box .srch:hover{color:var(--ink);background:var(--elev)}
@@ -333,6 +361,9 @@ a{color:var(--accent)}
     <button class="chip plat" data-plat="THM" type="button">THM</button>
     <button class="chip plat" data-plat="PG" type="button">PG</button>
     <button class="chip plat" data-plat="VulnHub" type="button">VulnHub</button>
+  </div>
+  <div class="grp"><span class="glabel">type</span>
+    <button class="chip os on" data-os="all" type="button">all</button>__OS_CHIPS__
   </div>
   <div class="grp"><span class="glabel">difficulty</span>
     <button class="chip diff on" data-diff="all" type="button">all</button>
@@ -439,7 +470,7 @@ __BODY__
 
   // ---- filters ----
   var q=document.getElementById("q");
-  var f={cert:"all",plat:"all",diff:"all",q:"",hideDone:false};
+  var f={cert:"all",plat:"all",os:"all",diff:"all",q:"",hideDone:false};
   function chipRow(sel){return [].slice.call(document.querySelectorAll(sel));}
   function wireChips(cls,key){
     chipRow(".controls .chip."+cls).forEach(function(ch){
@@ -449,7 +480,7 @@ __BODY__
       });
     });
   }
-  wireChips("cert","cert"); wireChips("plat","plat"); wireChips("diff","diff");
+  wireChips("cert","cert"); wireChips("plat","plat"); wireChips("os","os"); wireChips("diff","diff");
   q.addEventListener("input",function(){f.q=q.value.trim().toLowerCase();filter();});
   var hd=document.getElementById("hideDone");
   hd.addEventListener("click",function(){f.hideDone=!f.hideDone;hd.classList.toggle("on",f.hideDone);filter();});
@@ -463,6 +494,7 @@ __BODY__
         var s=status[k]||(playbookRooted(name)?"done":"");
         var ok=certOk
           && (f.plat==="all"||box.dataset.plat===f.plat)
+          && (f.os==="all"||box.dataset.os===f.os)
           && (f.diff==="all"||box.dataset.diff===f.diff)
           && (!f.q||name.toLowerCase().indexOf(f.q)>=0)
           && (!f.hideDone||s!=="done");
@@ -485,7 +517,8 @@ __BODY__
 </body>
 </html>
 """
-page = TPL.replace("__VERSION__", VERSION).replace("__NAV_CERTS__", NAV_CERTS).replace("__BODY__", BODY)
+page = (TPL.replace("__VERSION__", VERSION).replace("__NAV_CERTS__", NAV_CERTS)
+        .replace("__OS_CHIPS__", OS_CHIPS).replace("__BODY__", BODY))
 open(OUT, "w", encoding="utf-8").write(page)
 print("[+] %d boxes across %d tracks written to %s" % (total_all, len(CERTS), OUT))
 PYEOF
