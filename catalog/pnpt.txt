@@ -9,7 +9,7 @@
 
 # --- HTB Active Directory ---
 Active|HTB|Windows|Easy
-Forest|HTB|Windows|Medium
+Forest|HTB|Windows|Easy
 Sauna|HTB|Windows|Easy
 Monteverde|HTB|Windows|Medium
 Resolute|HTB|Windows|Medium
@@ -21,7 +21,7 @@ Intelligence|HTB|Windows|Medium
 
 # --- TryHackMe AD / pivoting / post-exploitation ---
 Attacktive Directory|THM|Windows|Medium
-Vulnnet Roasted|THM|Windows|Medium
+Vulnnet Roasted|THM|Windows|Easy
 Enterprise|THM|Windows|Hard
 Post-Exploitation Basics|THM|Windows|Easy
 Wreath|THM|Mixed|Medium
