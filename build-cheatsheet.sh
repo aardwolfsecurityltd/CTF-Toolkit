@@ -261,7 +261,7 @@ code{font-family:var(--mono);font-size:12.5px;color:#d7e3f4;background:var(--ele
   <a href="cheatsheet.html" aria-current="page">cheat sheet</a>
   <a href="catalogue.html">catalogue</a>
   <span class="sep"></span>
-  <span class="ver">v1.14.0</span>
+  <span class="ver">v1.15.0</span>
   <button type="button" id="printBtn">print</button>
 </nav>
 
