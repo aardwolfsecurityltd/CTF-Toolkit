@@ -26,7 +26,7 @@ set -euo pipefail
 
 # The toolkit version, shown in the page nav. Kept in step with the other
 # pages; release.sh checks every source file agrees on it.
-CATALOGUE_VERSION="v1.15.0"
+CATALOGUE_VERSION="v1.16.0"
 
 # Pinned upstream commit for the OSCP list. Moved by --latest-oscp; not by hand.
 OSCP_COMMIT="bca54fe5b44a58e08ce7454ad15e272fb68c0f9a"
@@ -114,7 +114,7 @@ import os, html, urllib.parse
 
 SRC_DIR = os.environ["SRC_DIR"]
 OUT = os.environ["OUT"]
-VERSION = os.environ["VER"]   # e.g. "v1.15.0"
+VERSION = os.environ["VER"]   # e.g. "v1.16.0"
 
 # Cert tracks, in learning order. Each names its source file and a one-line
 # blurb; the blurb is the only editorial text, everything else is box data.
@@ -125,7 +125,7 @@ CERTS = [
     ("cpts", "CPTS", "Web-application and Active Directory boxes in the HTB CPTS-like spirit."),
 ]
 
-PLAT_COLOR = {"HTB": "#9fef00", "THM": "#c74634", "PG": "#5aa2ff", "VulnHub": "#f59e0b"}
+PLAT_COLOR = {"HTB": "#9fef00", "THM": "#c74634", "PG": "#38bdf8", "VulnHub": "#f59e0b"}
 DIFF_COLOR = {"Easy": "#34d399", "Medium": "#f59e0b", "Hard": "#ef4444"}
 
 # Box "type". The lists carry a few spellings (upstream uses "Active directory");
@@ -140,8 +140,8 @@ OS_ALIASES = {
 }
 # The order the type chips appear in; only types actually present are shown.
 OS_ORDER = ["Linux", "Windows", "AD", "Mac", "BSD", "Mixed", "Other"]
-OS_COLOR = {"Linux": "#2dd4bf", "Windows": "#5aa2ff", "AD": "#c084fc",
-            "Mac": "#e879a6", "BSD": "#f59e0b", "Mixed": "#94a3b8", "Other": "#8b95a7"}
+OS_COLOR = {"Linux": "#2dd4bf", "Windows": "#38bdf8", "AD": "#c084fc",
+            "Mac": "#e879a6", "BSD": "#f59e0b", "Mixed": "#94a3b8", "Other": "#a1a1aa"}
 
 def norm_os(osv):
     return OS_ALIASES.get(osv.strip().lower(), osv.strip() or "Other")
@@ -178,9 +178,9 @@ for key, label, blurb in CERTS:
     rows = []
     for name, plat, osv, diff in boxes:
         present_os.add(osv)
-        pc = PLAT_COLOR.get(plat, "#8b95a7")
-        dc = DIFF_COLOR.get(diff, "#8b95a7")
-        oc = OS_COLOR.get(osv, "#8b95a7")
+        pc = PLAT_COLOR.get(plat, "#a1a1aa")
+        dc = DIFF_COLOR.get(diff, "#a1a1aa")
+        oc = OS_COLOR.get(osv, "#a1a1aa")
         rows.append(
             '<div class="box" data-cert="%s" data-name="%s" data-plat="%s" data-os="%s" data-diff="%s">'
             '<button class="status" type="button" title="Click to cycle: to do / working / done">to do</button>'
@@ -234,27 +234,28 @@ TPL = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Box catalogue</title>
 <meta name="description" content="Recommended practice boxes grouped by certification - eJPT, OSCP, PNPT and CPTS - across HackTheBox, TryHackMe, Proving Grounds and VulnHub. Track what you have done and open any box straight in the playbook. Runs entirely offline.">
-<meta name="theme-color" content="#0f1319">
+<meta name="theme-color" content="#09090b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Box catalogue - pentest toolkit">
 <meta property="og:description" content="Recommended boxes per certification (eJPT, OSCP, PNPT, CPTS), with progress tracking and one-click hand-off to the playbook.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1319%22%2F%3E%3Cpath%20d%3D%22M9%2011l5%205-5%205%22%20fill%3D%22none%22%20stroke%3D%22%23f0abfc%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2021h6%22%20fill%3D%22none%22%20stroke%3D%22%23f0abfc%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f1319%22%2F%3E%3Cpath%20d%3D%22M9%2011l5%205-5%205%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M18%2021h6%22%20fill%3D%22none%22%20stroke%3D%22%2338bdf8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>
 :root{
-  --bg:#0f1319; --surface:#141a22; --elev:#1a212c; --line:#2a3342;
-  --ink:#e7ebf2; --muted:#8b95a7; --faint:#7c8798; --accent:#f0abfc;
+  --bg:#09090b; --surface:#131316; --elev:#1c1c21; --line:#27272a;
+  --ink:#f4f4f5; --muted:#a1a1aa; --faint:#71717a; --accent:#38bdf8;
   --mono:ui-monospace,"JetBrains Mono","Cascadia Code","IBM Plex Mono",Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --glow:radial-gradient(ellipse 85% 440px at 50% -80px,rgba(56,189,248,.10),transparent 72%); --glass:rgba(9,9,11,.82); --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 34px -22px rgba(0,0,0,.72);
 }
 *{box-sizing:border-box}
 html{scroll-padding-top:120px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+body{margin:0;background:var(--bg) var(--glow) no-repeat fixed;color:var(--ink);font-family:var(--sans);
   font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:5px}
 
 .topnav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:7px 20px;
-  background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;
   position:sticky;top:0;z-index:30}
 .topnav a{color:var(--muted);text-decoration:none;padding:4px 10px;border-radius:6px}
 .topnav a:hover{color:var(--ink);background:var(--elev)}
@@ -297,7 +298,8 @@ a{color:var(--accent)}
 
 .boxes{display:grid;grid-template-columns:1fr;gap:5px}
 .box{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
-  border-radius:8px;padding:6px 10px;border-left:3px solid var(--line)}
+  border-radius:8px;padding:6px 10px;border-left:3px solid var(--line);transition:border-color .12s}
+.box:hover{border-color:var(--faint)}
 .box.filtered{display:none}
 .box.s-doing{border-left-color:#f59e0b}
 .box.s-done{border-left-color:#34d399}
@@ -309,7 +311,7 @@ a{color:var(--accent)}
   padding:3px 0;cursor:pointer}
 .box .status:hover{color:var(--ink);border-color:var(--faint)}
 .box.s-doing .status{color:#f59e0b;border-color:#f59e0b}
-.box.s-done .status{color:#0b0f14;background:#34d399;border-color:#34d399}
+.box.s-done .status{color:#09090b;background:#34d399;border-color:#34d399}
 .badge{font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:999px;flex:none;
   border:1px solid var(--line);color:var(--muted)}
 .badge.plat{color:var(--c);border-color:var(--c)}
